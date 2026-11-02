@@ -77,43 +77,50 @@ Generate the two tokens separately, with different values:
 openssl rand -hex 32
 ```
 
-### Rotating the two tokens
+### Setting the secrets with the script
 
-Both scripts generate fresh 64-character hex values, set them on the Worker and mirror them
-into `.dev.vars`, preserving any other keys already there.
-
-On Windows (PowerShell):
+`scripts/rotate-tokens.ps1` handles all five secrets in one request and mirrors them into
+`.dev.vars`:
 
 ```bash
 pwsh -File scripts/rotate-tokens.ps1
 ```
 
-Add `-IncludeResendKey` to be prompted for the Resend API key and set it in the same request:
+It generates `BOOKING_ADMIN_TOKEN` and `ICS_FEED_TOKEN` as 64-character hex, and prompts for
+the three that cannot be generated because they identify a real account and real mailboxes:
+`RESEND_API_KEY`, `BOOKING_NOTIFICATION_EMAIL` and `BOOKING_FROM_EMAIL`. Existing values from
+`.dev.vars` are offered as defaults, so pressing Enter keeps them.
+
+The Resend key is checked against the Resend API first. If Resend rejects it the script stops
+having written nothing, rather than storing a key that would fail silently at the moment a
+real client books a consultation. A valid key also prints each sending domain and whether it
+is verified.
+
+Useful variants:
 
 ```bash
-pwsh -File scripts/rotate-tokens.ps1 -IncludeResendKey
+pwsh -File scripts/rotate-tokens.ps1 -KeepTokens
 ```
 
-On macOS, Linux or Git Bash:
+Fixes only the Resend details, leaving an existing Google Calendar subscription working.
 
 ```bash
-bash scripts/rotate-tokens.sh
+pwsh -File scripts/rotate-tokens.ps1 -TokensOnly
 ```
 
-The PowerShell version sends secrets through `wrangler secret bulk` with a temporary JSON
-file, deleted in a `finally` block, rather than piping through stdin: a PowerShell pipeline
-appends a newline that would otherwise become part of the stored secret.
+Rotates just the two generated tokens.
 
-It prints the new calendar feed URL at the end. Rotating invalidates the old tokens, so an
-existing Google Calendar subscription has to be re-added with the new URL.
+Add `-SkipResendCheck` to store a key without validating it. `SITE_URL` and
+`BUSINESS_TIME_ZONE` are not secrets and are not touched; they live in `wrangler.toml`.
 
-Use hex rather than an arbitrary passphrase. The ICS token is used inside a URL path, so
-characters outside `A-Za-z0-9._~-` break the feed URL, and shell metacharacters break any
-script that sources `.dev.vars`.
+Rotating the tokens invalidates the old ones, so an existing calendar subscription has to be
+re-added with the URL the script prints at the end.
 
-- `BOOKING_NOTIFICATION_EMAIL` — the inbox that receives requests.
-- `BOOKING_FROM_EMAIL` — e.g. `Eolas Integrations <bookings@eolasintegrations.com>`; the domain
-  must be verified in Resend first.
+A bash equivalent covering only the two tokens is at `scripts/rotate-tokens.sh`.
+
+Use hex rather than an arbitrary passphrase for the generated tokens. The ICS token is used
+inside a URL path, so characters outside `A-Za-z0-9._~-` break the feed URL, and shell
+metacharacters break any script that sources `.dev.vars`.
 
 ## Local development
 
