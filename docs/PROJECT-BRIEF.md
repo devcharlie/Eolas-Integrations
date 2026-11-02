@@ -25,6 +25,21 @@ Predecessor: a Wix site branded *Automatek*. Deliberately replaced — the name 
 automation product, the About page imagery was too artistic for IT consulting, and there was
 no consultation booking journey.
 
+### Experience and credentials (About page)
+
+Stated on the About page as a dedicated section:
+
+- **10+ years** of professional software engineering.
+- **BSc in Computer Science.** The institution is not yet named on the site &mdash; add it when confirmed.
+- **Java and Spring Boot** as core technical depth.
+- **Forward-deployed delivery**, including applied AI and retrieval (RAG) work.
+
+**AWS Certified Solutions Architect &ndash; Associate is present but commented out** in
+`src/app/about/page.tsx`, because the exam is not yet passed. Remove the `{/* ... */}` wrapper
+around that `<li>` once it is. The `BadgeCheck` icon it uses is already imported, so no other
+change is needed. Nothing about the certification is rendered or indexed while it stays
+commented.
+
 ### Presentation
 Small specialist consultancy, senior-led delivery. Irish heritage is a **discovery**, not a
 headline — no traditional Irish green as a primary colour, no shamrock novelty.
@@ -58,9 +73,21 @@ or compliance guarantees.**
 | Vendor replacement | Reduce dependency on expensive third-party platforms |
 | Application performance | Improve reliability, maintainability and scalability |
 | Technology advisory | Plan technology transitions and architectural decisions |
+| Applied AI and retrieval (RAG) | Retrieval-augmented generation over internal knowledge, grounded and citable |
+| Forward-deployed engineering | An embedded engineer inside the client's team, codebase and environment |
 
-Shipped as four top-level service blocks: legacy modernisation, enterprise systems
-integration, bespoke in-house solutions, technology advisory.
+Shipped as six top-level service blocks: legacy modernisation, enterprise systems
+integration, bespoke in-house solutions, technology advisory, applied AI and retrieval
+(RAG), and forward-deployed engineering.
+
+**Forward-deployed engineering** is the engagement model as well as a service: engagements
+are senior-led and embedded in the client's team rather than delivered as outside advice.
+The term appears on the home page, the services page and the About page.
+
+**Applied AI / RAG** covers retrieval over internal documents and systems: ingestion,
+chunking, embeddings, vector and hybrid search, grounded answers with citations,
+evaluation, and the guardrails, access control and audit logging that regulated buyers
+need. Pitched as traceable retrieval, never as an autonomous decision-maker.
 
 ---
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, Check, Code2, Database, Network, ShieldCheck } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, BrainCircuit, Check, Code2, Database, Network, ShieldCheck, Users } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { ThreadMark } from "@/components/thread-mark";
 import { SiteHeader } from "@/components/site-header";
@@ -9,7 +9,9 @@ const services = [
   { n: "01", icon: Database, title: "Legacy modernisation", text: "Move critical applications forward without losing the business knowledge, controls or operational continuity built into them." },
   { n: "02", icon: Network, title: "Systems integration", text: "Connect internal platforms, vendor products, data sources and operational workflows into a coherent technology ecosystem." },
   { n: "03", icon: Code2, title: "Bespoke software", text: "Build in-house applications around the way your organisation actually works — not the constraints of an off-the-shelf product." },
-  { n: "04", icon: ShieldCheck, title: "Technology advisory", text: "Make considered decisions about architecture, vendor dependencies, technical risk and the next stage of your technology estate." }
+  { n: "04", icon: ShieldCheck, title: "Technology advisory", text: "Make considered decisions about architecture, vendor dependencies, technical risk and the next stage of your technology estate." },
+  { n: "05", icon: BrainCircuit, title: "Applied AI and retrieval", text: "Put retrieval-augmented generation (RAG) to work over your own documents and data, with grounded answers, cited sources and controls you can audit." },
+  { n: "06", icon: Users, title: "Forward-deployed engineering", text: "A forward-deployed engineer working inside your team, in your environment — shortening the distance between a requirement and something running in production." }
 ];
 
 export default function Home() {
@@ -52,6 +54,7 @@ export default function Home() {
             <Reveal className="intro-main" delay={100}>
               <h2>Technology should move your business forward — <span>not hold it back.</span></h2>
               <p>Important systems rarely get replaced in a clean slate environment. They carry years of process, data and institutional knowledge. We help make the next step practical: understand what exists, connect what matters, and modernise with purpose.</p>
+              <p>We work as a forward-deployed engineer alongside your own team — embedded in your environment, your constraints and your release process, rather than delivering a document from the outside.</p>
               <Link className="text-link" href="/about">Get to know Eolas <ArrowUpRight size={16} /></Link>
             </Reveal>
             <ThreadMark className="intro-mark" />
