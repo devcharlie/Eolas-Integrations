@@ -77,6 +77,22 @@ Generate the two tokens separately, with different values:
 openssl rand -hex 32
 ```
 
+### Rotating the two tokens
+
+`scripts/rotate-tokens.sh` generates both as fresh 64-character hex values, sets them on the
+Worker and mirrors them into `.dev.vars`, preserving any other keys already there:
+
+```bash
+bash scripts/rotate-tokens.sh
+```
+
+It prints the new calendar feed URL at the end. Rotating invalidates the old tokens, so an
+existing Google Calendar subscription has to be re-added with the new URL.
+
+Use hex rather than an arbitrary passphrase. The ICS token is used inside a URL path, so
+characters outside `A-Za-z0-9._~-` break the feed URL, and shell metacharacters break any
+script that sources `.dev.vars`.
+
 - `BOOKING_NOTIFICATION_EMAIL` — the inbox that receives requests.
 - `BOOKING_FROM_EMAIL` — e.g. `Eolas Integrations <bookings@eolasintegrations.com>`; the domain
   must be verified in Resend first.
