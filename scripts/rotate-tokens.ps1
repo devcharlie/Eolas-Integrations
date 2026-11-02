@@ -40,6 +40,22 @@ if (-not (Test-Path 'wrangler.toml')) {
     throw "wrangler.toml not found. Run this from the Eolas-Integrations project."
 }
 
+function Write-TextNoBom {
+    # Set-Content -Encoding UTF8 writes a BOM on Windows PowerShell 5.1, and utf8NoBOM only
+    # exists on PowerShell 7+. A BOM here is not cosmetic: it is glued to the first key name,
+    # so BOOKING_ADMIN_TOKEN stops matching and the token silently fails to resolve.
+    param(
+        [Parameter(Mandatory)][string]$Path,
+        [Parameter(Mandatory)][AllowEmptyString()][string]$Text
+    )
+    $full = if ([System.IO.Path]::IsPathRooted($Path)) {
+        $Path
+    } else {
+        [System.IO.Path]::GetFullPath((Join-Path (Get-Location).Path $Path))
+    }
+    [System.IO.File]::WriteAllText($full, $Text, (New-Object System.Text.UTF8Encoding($false)))
+}
+
 function New-HexToken {
     param([int]$Bytes = 32)
     $buffer = [byte[]]::new($Bytes)
@@ -86,13 +102,13 @@ if (Test-Path '.dev.vars') {
 }
 
 $lines = @($kept) + @($managed | ForEach-Object { "$_=$($secrets[$_])" })
-Set-Content -Path '.dev.vars' -Value $lines -Encoding utf8NoBOM
+Write-TextNoBom -Path '.dev.vars' -Text (($lines -join "`n") + "`n")
 Write-Host 'Updated .dev.vars (gitignored).'
 
 # --- Send to Cloudflare -----------------------------------------------------
 $tempFile = Join-Path ([System.IO.Path]::GetTempPath()) ("eolas-secrets-{0}.json" -f ([guid]::NewGuid()))
 try {
-    $secrets | ConvertTo-Json -Compress | Set-Content -Path $tempFile -Encoding utf8NoBOM
+    Write-TextNoBom -Path $tempFile -Text ($secrets | ConvertTo-Json -Compress)
 
     Write-Host ("Setting {0} secret(s) on the Worker..." -f $secrets.Count)
     npx wrangler secret bulk $tempFile
