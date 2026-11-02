@@ -1,0 +1,4 @@
+# Keep personal health/training data out of version control.
+# Everything in this directory is ignored except this .gitignore itself.
+*
+!.gitignore

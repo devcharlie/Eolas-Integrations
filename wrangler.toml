@@ -1,0 +1,27 @@
+name = "eolas-integrations"
+main = ".open-next/worker.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+upload_source_maps = true
+
+routes = [
+  { pattern = "eolasintegrations.com", custom_domain = true },
+  { pattern = "www.eolasintegrations.com", custom_domain = true }
+]
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "eolas-bookings"
+database_id = "7df0e48c-1879-4bb7-b5fc-ce2de82656d4"
+migrations_dir = "migrations"
+
+[vars]
+SITE_URL = "https://eolasintegrations.com"
+BUSINESS_TIME_ZONE = "America/Vancouver"
