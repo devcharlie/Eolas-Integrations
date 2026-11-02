@@ -45,6 +45,18 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 
   return (
     <html lang="en">
+      <head>
+        {/*
+          Runs before paint and opts the page into the hidden-then-revealed state. The CSS
+          only hides .reveal under this class, so if scripting is unavailable the content
+          renders plainly instead of staying at opacity 0 with nothing to reveal it.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.documentElement.classList.add("js-reveal")`
+          }}
+        />
+      </head>
       <body>
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
