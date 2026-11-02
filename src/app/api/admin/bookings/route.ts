@@ -55,7 +55,15 @@ export async function PATCH(request: NextRequest) {
     await sendDecisionEmail(env, updated, decision === "approved");
   } catch (error) {
     console.error("Decision email failed", error);
-    return NextResponse.json({ ok: true, status: decision, warning: "The decision was saved but the notification email failed to send." });
+    // This endpoint is owner-only, so surfacing the provider's reason here is what makes a
+    // delivery failure diagnosable without digging through Worker logs.
+    const detail = error instanceof Error ? error.message : String(error);
+    return NextResponse.json({
+      ok: true,
+      status: decision,
+      warning: "The decision was saved but the notification email failed to send.",
+      emailError: detail.slice(0, 500)
+    });
   }
 
   return NextResponse.json({ ok: true, status: decision });
