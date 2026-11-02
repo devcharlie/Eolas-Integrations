@@ -4,7 +4,7 @@ import { ArrowUpRight, Code2, Database, Network, ShieldCheck } from "lucide-reac
 import { InnerLayout } from "@/components/inner-layout";
 import { Reveal } from "@/components/reveal";
 
-export const metadata: Metadata = { title: "Services | Legacy Modernisation & Systems Integration", description: "Legacy application modernisation, enterprise systems integration, bespoke software and technology advisory for complex businesses." };
+export const metadata: Metadata = { title: "Services: Legacy Modernisation & Systems Integration", description: "Legacy application modernisation, enterprise systems integration, bespoke software and technology advisory for complex businesses." };
 
 const items = [
   [Database, "Legacy application modernisation", "Understand and improve long-lived systems while protecting the business processes, data and institutional knowledge they contain.", ["Application assessment and technical discovery", "Incremental modernisation strategies", "Database and platform upgrades", "Maintainability and performance improvements"]],

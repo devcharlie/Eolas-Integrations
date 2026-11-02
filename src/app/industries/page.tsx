@@ -4,7 +4,7 @@ import { ArrowUpRight, Landmark, ShieldCheck, Building2 } from "lucide-react";
 import { InnerLayout } from "@/components/inner-layout";
 import { Reveal } from "@/components/reveal";
 
-export const metadata: Metadata = { title: "Industries | Financial Services & Regulated Businesses", description: "Technology consulting for financial services, regulated environments and established businesses with complex systems." };
+export const metadata: Metadata = { title: "Industries: Financial Services & Regulated Businesses", description: "Technology consulting for financial services, regulated environments and established businesses with complex systems." };
 
 export default function IndustriesPage() {
   const sectors = [

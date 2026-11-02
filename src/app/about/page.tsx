@@ -5,7 +5,7 @@ import { InnerLayout } from "@/components/inner-layout";
 import { Reveal } from "@/components/reveal";
 import { ThreadMark } from "@/components/thread-mark";
 
-export const metadata: Metadata = { title: "About | Eolas Integrations", description: "Learn about Eolas Integrations, an independent Vancouver technology consultancy focused on practical modernisation and systems integration." };
+export const metadata: Metadata = { title: "About", description: "Learn about Eolas Integrations, an independent Vancouver technology consultancy focused on practical modernisation and systems integration." };
 
 export default function AboutPage() {
   return <InnerLayout eyebrow="ABOUT / 03" title={<>Knowledge built over time.<br /><em>Solutions built for what&rsquo;s next.</em></>} lead="Eolas is an independent technology consultancy founded on a simple idea: complex technology becomes more valuable when people, platforms and information work together.">

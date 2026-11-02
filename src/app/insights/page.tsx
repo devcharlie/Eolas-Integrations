@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { InnerLayout } from "@/components/inner-layout";
 import { Reveal } from "@/components/reveal";
 
-export const metadata: Metadata = { title: "Insights | Technology Modernisation", description: "Perspectives on legacy modernisation, systems integration, vendor strategy and building dependable business software." };
+export const metadata: Metadata = { title: "Insights on Technology Modernisation", description: "Perspectives on legacy modernisation, systems integration, vendor strategy and building dependable business software." };
 
 const articles = [
   ["LEGACY MODERNISATION", "Modernising a legacy application without disrupting the business", "A practical starting point for understanding dependencies, protecting business logic and planning incremental change."],

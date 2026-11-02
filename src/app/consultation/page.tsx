@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { InnerLayout } from "@/components/inner-layout";
 import { BookingForm } from "@/components/booking-form";
 
-export const metadata: Metadata = { title: "Book a Free Consultation | Eolas Integrations", description: "Request a complimentary 30-minute technology consultation with Eolas Integrations in Vancouver, BC. Your appointment is confirmed only after approval." };
+export const metadata: Metadata = { title: "Book a Free Consultation", description: "Request a complimentary 30-minute technology consultation with Eolas Integrations in Vancouver, BC. Your appointment is confirmed only after approval." };
 
 export default function ConsultationPage() {
   return <InnerLayout eyebrow="LET'S TALK / 05" title={<>Start with a<br /><em>conversation.</em></>} lead="Tell us a little about the challenge. Request a complimentary 30-minute discovery conversation and we will confirm a suitable time by email.">

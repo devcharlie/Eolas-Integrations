@@ -208,7 +208,7 @@ modernisation Canada.
 
 | Page | Title |
 |---|---|
-| Home | Eolas Integrations \| Legacy Modernisation & Systems Integration |
+| Home | Eolas Integrations | Legacy Modernisation & Systems Integration |
 | About | About \| Eolas Integrations |
 | Services | Services \| Legacy Modernisation & Systems Integration |
 | Industries | Industries \| Financial Services & Regulated Businesses |
