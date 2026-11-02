@@ -79,12 +79,30 @@ openssl rand -hex 32
 
 ### Rotating the two tokens
 
-`scripts/rotate-tokens.sh` generates both as fresh 64-character hex values, sets them on the
-Worker and mirrors them into `.dev.vars`, preserving any other keys already there:
+Both scripts generate fresh 64-character hex values, set them on the Worker and mirror them
+into `.dev.vars`, preserving any other keys already there.
+
+On Windows (PowerShell):
+
+```bash
+pwsh -File scripts/rotate-tokens.ps1
+```
+
+Add `-IncludeResendKey` to be prompted for the Resend API key and set it in the same request:
+
+```bash
+pwsh -File scripts/rotate-tokens.ps1 -IncludeResendKey
+```
+
+On macOS, Linux or Git Bash:
 
 ```bash
 bash scripts/rotate-tokens.sh
 ```
+
+The PowerShell version sends secrets through `wrangler secret bulk` with a temporary JSON
+file, deleted in a `finally` block, rather than piping through stdin: a PowerShell pipeline
+appends a newline that would otherwise become part of the stored secret.
 
 It prints the new calendar feed URL at the end. Rotating invalidates the old tokens, so an
 existing Google Calendar subscription has to be re-added with the new URL.
