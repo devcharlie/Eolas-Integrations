@@ -43,11 +43,24 @@ Email delivery failures are logged but never discard a stored request.
 | `www.eolasintegrations.com` | Route attached; needs a DNS record (see below) |
 | D1 `eolas-bookings` | Created, migration `0001` applied (id `7df0e48c-1879-4bb7-b5fc-ce2de82656d4`) |
 | `SITE_URL`, `BUSINESS_TIME_ZONE` | Set in `wrangler.toml` |
-| Secrets | **Not set yet** — booking email and `/manage` are inactive until they are |
+| `BOOKING_ADMIN_TOKEN`, `ICS_FEED_TOKEN` | Set. `/manage`, the admin API and the calendar feed all verified working |
+| `RESEND_API_KEY` | Set but **rejected by Resend** (HTTP 400, "API key is invalid") |
+| Email delivery | **Deferred.** Email and calendar integration are being connected later |
 
-Until `BOOKING_ADMIN_TOKEN` is set, the admin API returns 401 and `/manage` cannot be opened.
-That is the safe default, not a bug. Until `RESEND_API_KEY` is set, requests still save but no
-email is sent.
+### What this means while email is off
+
+A consultation request is still captured in full: it is written to D1 as `pending` and appears
+in `/manage` for approval. Nothing is lost.
+
+What does not happen is any email. The visitor gets no acknowledgement, and approving a
+request sends no confirmation and no `.ics` attachment. The approve response reports the
+provider's reason in its `emailError` field.
+
+Note that `/consultation` tells visitors they will be emailed, and the approval flow is built
+around that promise. Before the site is promoted anywhere, either finish the Resend setup or
+soften that copy, otherwise a real enquiry gets silence.
+
+Check `/manage` directly for incoming requests until email is connected.
 
 ## Setting the secrets
 
