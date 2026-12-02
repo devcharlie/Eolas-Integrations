@@ -3,12 +3,10 @@
 The live site (Cloudflare Worker `eolas-integrations`) already contains the booking code.
 It needs three things to work end to end.
 
-## 1. Database table (the current cause of failures)
+## 1. Database table (applied 2026-12-02)
 
-The D1 database `eolas-bookings` exists but has no tables, so every submission fails at
-`INSERT INTO bookings` and visitors see "We couldn't complete the request."
-
-Apply `migrations/0001_create_bookings.sql`, either:
+The `bookings` table now exists in the D1 database `eolas-bookings`. To recreate it,
+apply `migrations/0001_create_bookings.sql`, either:
 
 - Cloudflare dashboard → Storage & Databases → D1 → `eolas-bookings` → Console → paste the SQL → Execute, or
 - `npx wrangler d1 execute eolas-bookings --remote --file=migrations/0001_create_bookings.sql`
@@ -33,7 +31,12 @@ Settings → Variables and Secrets, set:
 In Resend, add and verify the domain `eolasintegrations.com` (it gives you DNS records to add
 in Cloudflare DNS). Until it is verified, Resend refuses to send from that address.
 
-## 3. What happens on a booking
+## 3. Calendar and hours
+
+See `site-changes/README.md` for the month calendar, consultation hours, live
+availability and the scroll fix.
+
+## 4. What happens on a booking
 
 1. Visitor submits `/consultation` → row saved with status `pending`.
 2. You get a "New consultation request" email at `BOOKING_NOTIFICATION_EMAIL`;
