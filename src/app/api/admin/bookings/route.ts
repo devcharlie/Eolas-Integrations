@@ -39,8 +39,8 @@ export async function PATCH(request: NextRequest) {
     const overlap = await env.DB.prepare(`
       SELECT id FROM bookings
       WHERE status = 'approved'
-      AND requested_start < ?
-      AND datetime(requested_start, '+' || duration_minutes || ' minutes') > ?
+      AND julianday(requested_start) < julianday(?)
+      AND julianday(requested_start) + duration_minutes / 1440.0 > julianday(?)
       LIMIT 1
     `).bind(end.toISOString(), start.toISOString()).first();
     if (overlap) return NextResponse.json({ error: "This time overlaps an already approved consultation." }, { status: 409 });

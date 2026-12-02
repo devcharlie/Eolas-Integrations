@@ -1,0 +1,131 @@
+/* Month calendar for the consultation form. Matches the existing date/time option styles. */
+.cal {
+  border: 1px solid #e0e5df;
+  background: #fbfcf9;
+  padding: 12px;
+}
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.cal-head b {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.cal-nav {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: #315f5a;
+  background: #fff;
+  border: 1px solid #e0e5df;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.cal-nav:hover:not(:disabled) {
+  border-color: #79a59e;
+}
+
+.cal-nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.cal-dow {
+  padding: 4px 0;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.cal-day {
+  height: 42px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #e0e5df;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cal-day:hover:not(:disabled) {
+  border-color: #79a59e;
+}
+
+.cal-day.today {
+  box-shadow: inset 0 -2px 0 var(--teal);
+}
+
+.cal-day.selected {
+  color: #fff;
+  background: #315f5a;
+  border-color: #315f5a;
+}
+
+.cal-day:disabled {
+  color: #b7bfbd;
+  background: transparent;
+  border-color: transparent;
+  cursor: default;
+}
+
+.cal-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.slot-group + .slot-group {
+  margin-top: 12px;
+}
+
+.slot-group-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.form-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 560px) {
+  .cal {
+    padding: 8px;
+  }
+
+  .cal-grid {
+    gap: 3px;
+  }
+
+  .cal-day {
+    height: 38px;
+    font-size: 13px;
+  }
+}
